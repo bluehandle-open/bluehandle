@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- 手柄页按键：颜色单独一组（bh_pad_*），深色主题下比卡片更浅、描边更亮，才看得清。按下时换成偏蓝的底并主色描边 -->
+<selector xmlns:android="http://schemas.android.com/apk/res/android">
+    <item android:state_pressed="true">
+        <shape android:shape="oval">
+            <solid android:color="@color/bh_pad_pressed" />
+            <stroke android:width="@dimen/bh_gp_key_stroke_pressed" android:color="@color/bh_primary" />
+        </shape>
+    </item>
+    <item>
+        <shape android:shape="oval">
+            <solid android:color="@color/bh_pad_fill" />
+            <stroke android:width="@dimen/bh_gp_key_stroke" android:color="@color/bh_pad_border" />
+        </shape>
+    </item>
+</selector>

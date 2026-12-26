@@ -117,6 +117,11 @@
     <string name="ui_default_keys_only">"Default keys only"</string>
     <string name="ui_tilt_steering_on_tilt_your_phone_left_or_right_to_steer">"Tilt steering on. Tilt your phone left or right to steer"</string>
     <string name="ui_tilt_steering_off">"Tilt steering off"</string>
+    <string name="ui_tilt_steering_on_joystick_off">"Tilt steering on. Digital joystick turned off"</string>
+    <string name="ui_joystick">"Digital joystick"</string>
+    <string name="ui_joystick_on">"Digital joystick on. Push it to hold the arrow keys"</string>
+    <string name="ui_joystick_on_tilt_steering_off">"Digital joystick on. Tilt steering turned off"</string>
+    <string name="ui_joystick_off">"Digital joystick off"</string>
     <string name="ui_from_current_slide">"Present"</string>
     <string name="ui_black_screen">"Blackout"</string>
     <string name="ui_end_slideshow">"End show"</string>

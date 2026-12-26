@@ -1,0 +1,55 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 344" font-family="-apple-system, 'Segoe UI', 'Microsoft YaHei', sans-serif" font-size="13">
+  <title>手指落在哪，圆心就在哪：眼睛盯着 PC 屏幕也能用</title>
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#1f1f1f"/></marker>
+  </defs>
+  <rect width="760" height="344" fill="#ffffff"/>
+  <text x="24" y="32" font-size="15" font-weight="600" fill="#1f1f1f">手指落在哪，圆心就在哪：眼睛盯着 PC 屏幕也能用</text>
+  <text x="24" y="52" font-size="11.5" fill="#666">虚线框 = 摇杆区域（原十字键位置）；橙色 = 手指，蓝色 = 摇杆头，灰色小圈 = 死区</text>
+
+  <g fill="none" stroke="#c9c8c0" stroke-width="1.25" stroke-dasharray="5 4">
+    <rect x="24" y="76" width="224" height="200" rx="12"/>
+    <rect x="268" y="76" width="224" height="200" rx="12"/>
+    <rect x="512" y="76" width="224" height="200" rx="12"/>
+  </g>
+  <g font-size="11.5" fill="#666">
+    <text x="36" y="96">摇杆区域</text>
+    <text x="280" y="96">摇杆区域</text>
+    <text x="524" y="96">摇杆区域</text>
+  </g>
+
+  <!-- ① 落下 -->
+  <circle cx="130" cy="196" r="56" fill="none" stroke="#9a998f" stroke-width="1.25" stroke-dasharray="4 3"/>
+  <circle cx="130" cy="196" r="10" fill="#ecebe7" stroke="#9a998f"/>
+  <circle cx="130" cy="196" r="18" fill="#2f74d0" fill-opacity="0.25" stroke="#2f74d0" stroke-width="1.25"/>
+  <circle cx="130" cy="196" r="14" fill="#e8833a" fill-opacity="0.35" stroke="#e8833a" stroke-width="1.25"/>
+  <text x="130" y="134" text-anchor="middle" font-size="11.5" fill="#1f1f1f">落点 = 圆心</text>
+
+  <!-- ② 推动 -->
+  <circle cx="370" cy="200" r="56" fill="none" stroke="#9a998f" stroke-width="1.25"/>
+  <circle cx="370" cy="200" r="10" fill="#ecebe7" stroke="#9a998f"/>
+  <circle cx="370" cy="200" r="2.5" fill="#1f1f1f"/>
+  <line x1="370" y1="200" x2="396" y2="174" stroke="#1f1f1f" stroke-width="1.25" marker-end="url(#arrow)"/>
+  <circle cx="398.3" cy="171.7" r="18" fill="#2f74d0" fill-opacity="0.25" stroke="#2f74d0" stroke-width="1.25"/>
+  <circle cx="398.3" cy="171.7" r="14" fill="#e8833a" fill-opacity="0.35" stroke="#e8833a" stroke-width="1.25"/>
+  <text x="362" y="180" text-anchor="end" font-size="11.5" fill="#1f1f1f">偏移</text>
+
+  <!-- ③ 推出圈外 -->
+  <circle cx="600" cy="206" r="56" fill="none" stroke="#9a998f" stroke-width="1.25"/>
+  <circle cx="600" cy="206" r="10" fill="#ecebe7" stroke="#9a998f"/>
+  <circle cx="600" cy="206" r="2.5" fill="#1f1f1f"/>
+  <line x1="648.5" y1="178" x2="679.7" y2="160" stroke="#e8833a" stroke-width="1.25" stroke-dasharray="3 3"/>
+  <circle cx="648.5" cy="178" r="18" fill="#2f74d0" fill-opacity="0.25" stroke="#2f74d0" stroke-width="1.25"/>
+  <circle cx="679.7" cy="160" r="14" fill="#e8833a" fill-opacity="0.35" stroke="#e8833a" stroke-width="1.25"/>
+  <text x="680" y="138" text-anchor="middle" font-size="11.5" fill="#1f1f1f">手指</text>
+  <text x="626" y="172" text-anchor="end" font-size="11.5" fill="#1f1f1f">摇杆头</text>
+
+  <g text-anchor="middle">
+    <text x="136" y="304" font-weight="600" fill="#1f1f1f">① 手指落下</text>
+    <text x="136" y="322" font-size="11.5" fill="#666">落点就是圆心，不用低头对准</text>
+    <text x="380" y="304" font-weight="600" fill="#1f1f1f">② 推动</text>
+    <text x="380" y="322" font-size="11.5" fill="#666">摇杆头跟手指，偏移决定方向</text>
+    <text x="624" y="304" font-weight="600" fill="#1f1f1f">③ 推出圈外</text>
+    <text x="624" y="322" font-size="11.5" fill="#666">摇杆头停在边缘，方向照算</text>
+  </g>
+</svg>

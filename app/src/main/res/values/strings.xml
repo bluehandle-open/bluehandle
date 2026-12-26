@@ -117,6 +117,11 @@
     <string name="ui_default_keys_only">"仅默认键位"</string>
     <string name="ui_tilt_steering_on_tilt_your_phone_left_or_right_to_steer">"重力感应已开启，左右倾斜手机转向"</string>
     <string name="ui_tilt_steering_off">"重力感应已关闭"</string>
+    <string name="ui_tilt_steering_on_joystick_off">"重力感应已开启，数字摇杆已自动关闭"</string>
+    <string name="ui_joystick">"数字摇杆"</string>
+    <string name="ui_joystick_on">"数字摇杆已开启，推向哪边就按住哪个方向键"</string>
+    <string name="ui_joystick_on_tilt_steering_off">"数字摇杆已开启，重力感应已自动关闭"</string>
+    <string name="ui_joystick_off">"数字摇杆已关闭"</string>
     <string name="ui_from_current_slide">"从当前页"</string>
     <string name="ui_black_screen">"黑屏"</string>
     <string name="ui_end_slideshow">"退出放映"</string>

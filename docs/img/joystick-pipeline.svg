@@ -1,0 +1,52 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 310" font-family="-apple-system, 'Segoe UI', 'Microsoft YaHei', sans-serif" font-size="13">
+  <title>每次手指移动都走这 6 步，只把有变化的键发给 PC</title>
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#9a998f"/></marker>
+  </defs>
+  <rect width="760" height="310" fill="#ffffff"/>
+  <text x="24" y="32" font-size="15" font-weight="600" fill="#1f1f1f">每次手指移动都走这 6 步，只把有变化的键发给 PC</text>
+  <text x="24" y="52" font-size="11.5" fill="#666">①–⑤ 在手机上算，⑥ 复用现有的 0x02 按键消息，PC 端不用改</text>
+
+  <g fill="none" stroke="#9a998f" stroke-width="1.25">
+    <path d="M216 110H280" marker-end="url(#arrow)"/>
+    <path d="M480 110H544" marker-end="url(#arrow)"/>
+    <path d="M644 146V214" marker-end="url(#arrow)"/>
+    <path d="M544 250H480" marker-end="url(#arrow)"/>
+    <path d="M280 250H216" marker-end="url(#arrow)"/>
+  </g>
+
+  <g fill="none" stroke="#9a998f" stroke-width="1.25">
+    <rect x="16" y="74" width="200" height="72" rx="8"/>
+    <rect x="280" y="74" width="200" height="72" rx="8"/>
+    <rect x="544" y="74" width="200" height="72" rx="8"/>
+    <rect x="544" y="214" width="200" height="72" rx="8"/>
+    <rect x="16" y="214" width="200" height="72" rx="8"/>
+  </g>
+  <rect x="280" y="214" width="200" height="72" rx="8" fill="#2f74d0" fill-opacity="0.12" stroke="#2f74d0" stroke-width="2"/>
+
+  <g fill="#1f1f1f">
+    <text x="32" y="100" font-weight="600">① 手指位置</text>
+    <text x="32" y="120" font-size="11.5" fill="#666">按下点 = 圆心</text>
+    <text x="32" y="136" font-size="11.5" fill="#666">移动时取当前点</text>
+
+    <text x="296" y="100" font-weight="600">② 算偏移</text>
+    <text x="296" y="120" font-size="11.5" fill="#666">dx, dy → 距离 r、角度 θ</text>
+    <text x="296" y="136" font-size="11.5" fill="#666">r 按摇杆半径折成 0–100%</text>
+
+    <text x="560" y="100" font-weight="600">③ 死区</text>
+    <text x="560" y="120" font-size="11.5" fill="#666">r 未超过 18%：不按任何键</text>
+    <text x="560" y="136" font-size="11.5" fill="#666">推出后退回 14% 内才算回中</text>
+
+    <text x="560" y="240" font-weight="600">④ 扇区</text>
+    <text x="560" y="260" font-size="11.5" fill="#666">θ 落在 8 个 45° 扇区之一</text>
+    <text x="560" y="276" font-size="11.5" fill="#666">斜向扇区 = 两个方向键</text>
+
+    <text x="296" y="240" font-weight="600">⑤ 求差分</text>
+    <text x="296" y="260" font-size="11.5">目标方向 vs 当前已按下</text>
+    <text x="296" y="276" font-size="11.5">先松开离开的，再按下新的</text>
+
+    <text x="32" y="240" font-weight="600">⑥ 发 0x02 消息</text>
+    <text x="32" y="260" font-size="11.5" fill="#666">复用现有 press / release</text>
+    <text x="32" y="276" font-size="11.5" fill="#666">PC 端照常按下、松开 WASD</text>
+  </g>
+</svg>

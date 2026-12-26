@@ -30,6 +30,15 @@
     <color name="bh_radio_off">#C3CBD8</color>
     <!-- 未选中的页码点 -->
     <color name="bh_dot_off">#C9D1DE</color>
+    <!-- 数字摇杆的摇杆头。深色主题下用偏白的颜色，才能和深色底座分开 -->
+    <color name="bh_joystick_knob">#66728C</color>
+    <!-- 数字摇杆底座上的方向标记：未按 / 按住 -->
+    <color name="bh_joystick_mark">#C3CBD8</color>
+    <color name="bh_joystick_lit">#2F6FEB</color>
+    <!-- 手柄页按键和摇杆底座：填充、描边、按下时的填充 -->
+    <color name="bh_pad_fill">#FFFFFF</color>
+    <color name="bh_pad_border">#C3CBD8</color>
+    <color name="bh_pad_pressed">#EAF1FE</color>
     <!-- 状态栏、导航栏。6.0 / 8.1 以下系统图标只能是白色，所以浅色主题下用深色底，
          values-v23 / values-v27 再换成浅色底配深色图标 -->
     <color name="bh_status_bar">#5B6680</color>
