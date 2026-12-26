@@ -16,7 +16,7 @@ Turn your phone into a gamepad, remote control and keyboard for your PC. The pho
   <picture><source media="(prefers-color-scheme: dark)" srcset="website/assets/screens/en/gamepad.webp"><img src="website/assets/screens/en/gamepad-light.webp" width="560" alt="Gamepad"></picture>
 </p>
 
-- **Gamepad**: landscape, two hands — D‑pad, A / B / X / Y, Select and Start. Multi‑touch, tilt control, and a separate key‑mapping profile per game; each button can send a combination of up to 3 keys.
+- **Gamepad**: landscape, two hands — D‑pad (switchable to a joystick), A / B / X / Y, Select and Start. Multi‑touch, tilt control, and a separate key‑mapping profile per game; each button can send a combination of up to 3 keys.
 - **PC remote**: portrait, one hand — arrows, OK, Back, volume, media playback, lock screen, show desktop, switch windows, page up/down, plus a numeric keypad. Hook your PC up to a TV or projector and control it from the couch.
 - **Presentation**: big page‑turn buttons, and the phone's volume keys turn pages too. A talk timer vibrates when 2 minutes remain. Start from the current slide, black out the screen or end the show with one tap.
 - **Voice input**: hold to talk, release, and the text is typed at the PC's current cursor position — optionally followed by Enter.

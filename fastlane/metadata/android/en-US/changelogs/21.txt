@@ -1,0 +1,4 @@
+2.1.0:
+• New joystick on the gamepad screen: tap the joystick button at the top right to swap the D-pad for a joystick. Push in a direction to hold that direction key; push diagonally to hold two keys
+• The joystick and tilt control cannot be on together; turning one on turns the other off
+• Adjusted gamepad button colors so buttons stand out more in the dark theme

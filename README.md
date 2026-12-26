@@ -14,7 +14,7 @@
   <picture><source media="(prefers-color-scheme: dark)" srcset="website/assets/screens/gamepad.webp"><img src="website/assets/screens/gamepad-light.webp" width="560" alt="游戏手柄"></picture>
 </p>
 
-- **游戏手柄**：横屏双手，方向键、A / B / X / Y、Select、Start；支持多指同时按、重力感应，可以给每个游戏建一套自己的键位方案，一个按钮最多 3 个键组合。
+- **游戏手柄**：横屏双手，方向键（可切换成摇杆）、A / B / X / Y、Select、Start；支持多指同时按、重力感应，可以给每个游戏建一套自己的键位方案，一个按钮最多 3 个键组合。
 - **电脑遥控器**：竖屏单手，方向键、确定、返回、音量、媒体播放、锁屏、回到桌面、切换窗口、翻页，另有数字键盘。把电脑接上电视或投影，躺在沙发上就能操作。
 - **PPT 演示**：大号翻页按钮，手机音量键也能翻页；演讲计时，剩余 2 分钟时震动提醒；从当前页放映、黑屏、退出放映一键完成。
 - **语音输入**：按住说话，松手后文字直接输入到电脑当前光标处，可以自动按回车。
