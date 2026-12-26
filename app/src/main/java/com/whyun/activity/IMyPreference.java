@@ -21,6 +21,8 @@ public interface IMyPreference {
 	public static final String ENABLE_GRAVITY = "enable_gravity";
 	/** int 0-100，重力感应灵敏度 */
 	public static final String SENSITIVITY_VOLUME = "sensitivity_volume";
+	/** boolean，手柄页用数字摇杆代替十字键，默认关。与重力感应互斥 */
+	public static final String USE_JOYSTICK = "use_joystick";
 
 	/** boolean，连接期间屏幕常亮，默认开 */
 	public static final String KEEP_SCREEN_ON = "keep_screen_on";

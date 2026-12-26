@@ -13,4 +13,7 @@
     <dimen name="bh_gp_pill_width">80dp</dimen>
     <dimen name="bh_gp_pill_height">40dp</dimen>
     <dimen name="bh_gp_pill_gap">10dp</dimen>
+    <!-- 手柄页按键描边：深色主题下加粗，见 values-night -->
+    <dimen name="bh_gp_key_stroke">1dp</dimen>
+    <dimen name="bh_gp_key_stroke_pressed">1.5dp</dimen>
 </resources>

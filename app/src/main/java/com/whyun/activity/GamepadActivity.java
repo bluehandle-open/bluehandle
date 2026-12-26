@@ -18,6 +18,7 @@ import com.whyun.activity.component.ActivityUtil;
 import com.whyun.bluetooth.R;
 import com.whyun.event.GamepadTouchHandler;
 import com.whyun.event.GravitySteering;
+import com.whyun.event.JoystickView;
 import com.whyun.util.AppPrefs;
 
 /**
@@ -31,7 +32,13 @@ public class GamepadActivity extends BaseControlActivity implements IBlueToothCo
 	private GravitySteering steering;
 	private ImageButton btnGravity;
 	private ImageButton btnVibrate;
+	private ImageButton btnJoystick;
+	private JoystickView joystick;
 	private TextView tvScheme;
+
+	/** 打开数字摇杆时要隐藏的十字键部件 */
+	private static final int[] DPAD_VIEWS = { R.id.pad_up, R.id.pad_down, R.id.pad_left, R.id.pad_right,
+			R.id.pad_center };
 
 	@Override
 	protected void onCreate(Bundle savedInstanceState) {
@@ -50,6 +57,8 @@ public class GamepadActivity extends BaseControlActivity implements IBlueToothCo
 		touchHandler.addButton(findViewById(R.id.pad_b), jumpBtn);
 		touchHandler.addButton(findViewById(R.id.pad_select), selectBtn);
 		touchHandler.addButton(findViewById(R.id.pad_start), startBtn);
+		joystick = (JoystickView) findViewById(R.id.pad_joystick);
+		touchHandler.setJoystick(joystick);
 		area.setOnTouchListener(touchHandler);
 
 		bindBack(R.id.btn_back);
@@ -68,7 +77,30 @@ public class GamepadActivity extends BaseControlActivity implements IBlueToothCo
 			public void onClick(View v) {
 				boolean on = !AppPrefs.get(GamepadActivity.this, IMyPreference.ENABLE_GRAVITY, false);
 				AppPrefs.put(GamepadActivity.this, IMyPreference.ENABLE_GRAVITY, on);
-				ActivityUtil.toastShow(GamepadActivity.this, on ? getString(R.string.ui_tilt_steering_on_tilt_your_phone_left_or_right_to_steer) : getString(R.string.ui_tilt_steering_off));
+				// 重力感应会给左右键发"按下 + 松开"，会把摇杆按着的左右键松开，两者只能开一个
+				boolean joystickWasOn = on && AppPrefs.get(GamepadActivity.this, IMyPreference.USE_JOYSTICK, false);
+				if (joystickWasOn) {
+					AppPrefs.put(GamepadActivity.this, IMyPreference.USE_JOYSTICK, false);
+				}
+				ActivityUtil.toastShow(GamepadActivity.this, getString(!on ? R.string.ui_tilt_steering_off
+						: joystickWasOn ? R.string.ui_tilt_steering_on_joystick_off
+						: R.string.ui_tilt_steering_on_tilt_your_phone_left_or_right_to_steer));
+				applyToggles();
+			}
+		});
+		btnJoystick = (ImageButton) findViewById(R.id.btn_joystick);
+		btnJoystick.setOnClickListener(new View.OnClickListener() {
+			@Override
+			public void onClick(View v) {
+				boolean on = !AppPrefs.get(GamepadActivity.this, IMyPreference.USE_JOYSTICK, false);
+				AppPrefs.put(GamepadActivity.this, IMyPreference.USE_JOYSTICK, on);
+				boolean gravityWasOn = on && accelerometer != null
+						&& AppPrefs.get(GamepadActivity.this, IMyPreference.ENABLE_GRAVITY, false);
+				if (on) {
+					AppPrefs.put(GamepadActivity.this, IMyPreference.ENABLE_GRAVITY, false);
+				}
+				ActivityUtil.toastShow(GamepadActivity.this, getString(!on ? R.string.ui_joystick_off
+						: gravityWasOn ? R.string.ui_joystick_on_tilt_steering_off : R.string.ui_joystick_on));
 				applyToggles();
 			}
 		});
@@ -107,6 +139,8 @@ public class GamepadActivity extends BaseControlActivity implements IBlueToothCo
 		super.onResume();
 		if (connection.isConnected()) {
 			applyToggles();
+		} else {
+			applyJoystick();// 没连上时不开传感器，但十字键 / 摇杆的显示仍要对
 		}
 	}
 
@@ -133,13 +167,28 @@ public class GamepadActivity extends BaseControlActivity implements IBlueToothCo
 		findViewById(R.id.btn_scheme).setContentDescription(getString(R.string.current_scheme_description, tvScheme.getText()));
 	}
 
-	/** 按偏好刷新重力感应与震动开关的显示和行为 */
+	/** 按偏好在十字键和数字摇杆之间切换，两者占同一块位置，同一时间只显示一个 */
+	private boolean applyJoystick() {
+		boolean on = AppPrefs.get(this, IMyPreference.USE_JOYSTICK, false);
+		touchHandler.setJoystickEnabled(on);// 状态变化时会先松开所有按钮
+		for (int id : DPAD_VIEWS) {
+			findViewById(id).setVisibility(on ? View.INVISIBLE : View.VISIBLE);
+		}
+		joystick.setVisibility(on ? View.VISIBLE : View.GONE);
+		setToggle(btnJoystick, on);
+		return on;
+	}
+
+	/** 按偏好刷新数字摇杆、重力感应与震动开关的显示和行为 */
 	private void applyToggles() {
 		boolean vibrate = AppPrefs.get(this, IMyPreference.USE_SHAKE, false);
 		touchHandler.setVibrate(vibrate);
 		setToggle(btnVibrate, vibrate);
 
-		boolean gravity = accelerometer != null && AppPrefs.get(this, IMyPreference.ENABLE_GRAVITY, false);
+		boolean joystickOn = applyJoystick();
+		// 两个偏好万一同时为开（例如旧数据），以摇杆为准
+		boolean gravity = !joystickOn && accelerometer != null
+				&& AppPrefs.get(this, IMyPreference.ENABLE_GRAVITY, false);
 		setToggle(btnGravity, gravity);
 		stopSteering();
 		if (gravity) {

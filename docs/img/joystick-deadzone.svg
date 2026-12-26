@@ -1,0 +1,56 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 380" font-family="-apple-system, 'Segoe UI', 'Microsoft YaHei', sans-serif" font-size="13">
+  <title>死区带回差：推过 18% 才按键，退回 14% 以内才松开</title>
+  <rect width="760" height="380" fill="#ffffff"/>
+  <text x="24" y="32" font-size="15" font-weight="600" fill="#1f1f1f">死区带回差：推过 18% 才按键，退回 14% 以内才松开</text>
+  <text x="24" y="52" font-size="11.5" fill="#666">纵轴：手指离圆心的距离，按摇杆半径折成百分比；中间浅色带是回差区</text>
+
+  <!-- 回差区 -->
+  <rect x="80" y="170" width="620" height="20" fill="#ecebe7"/>
+
+  <!-- 轴 -->
+  <g stroke="#9a998f" stroke-width="1.25">
+    <line x1="80" y1="80" x2="80" y2="260"/>
+    <line x1="80" y1="260" x2="700" y2="260"/>
+  </g>
+  <g font-size="11.5" fill="#666" text-anchor="end">
+    <text x="72" y="114">30%</text>
+    <text x="72" y="174">18%</text>
+    <text x="72" y="194">14%</text>
+    <text x="72" y="264">0%</text>
+    <text x="700" y="276">时间 →</text>
+  </g>
+
+  <!-- 阈值线 -->
+  <line x1="80" y1="170" x2="700" y2="170" stroke="#2f74d0" stroke-width="1.25" stroke-dasharray="5 4"/>
+  <line x1="80" y1="190" x2="700" y2="190" stroke="#9a998f" stroke-width="1.25" stroke-dasharray="5 4"/>
+  <text x="700" y="164" text-anchor="end" font-size="11.5" fill="#2f74d0">按下线 18%</text>
+  <text x="700" y="185" text-anchor="end" font-size="11.5" fill="#666">回中线 14%</text>
+
+  <!-- 手指距离曲线 -->
+  <polyline points="80,250 130,230 180,190 230,150 280,140 330,165 380,177.5 430,162.5 480,175 530,185 580,180 630,205 680,235" fill="none" stroke="#e8833a" stroke-width="2" stroke-linejoin="round"/>
+
+  <!-- 事件标注 -->
+  <line x1="205" y1="164" x2="205" y2="128" stroke="#1f1f1f" stroke-width="1"/>
+  <circle cx="205" cy="170" r="4.5" fill="#2f74d0"/>
+  <text x="211" y="126" font-size="11.5" fill="#1f1f1f">推过 18%：开始按键</text>
+
+  <line x1="600" y1="196" x2="600" y2="240" stroke="#1f1f1f" stroke-width="1"/>
+  <circle cx="600" cy="190" r="4.5" fill="#2f74d0"/>
+  <text x="606" y="252" font-size="11.5" fill="#1f1f1f">退回 14% 以内：松开</text>
+
+  <text x="440" y="216" text-anchor="middle" font-size="11.5" fill="#666">在两条线之间来回晃：保持按住，不发消息</text>
+
+  <!-- 对照条 -->
+  <g stroke="#e2e1dc" stroke-dasharray="3 3">
+    <line x1="205" x2="205" y1="260" y2="362"/>
+    <line x1="350" x2="350" y1="260" y2="362"/>
+    <line x1="405" x2="405" y1="260" y2="362"/>
+    <line x1="460" x2="460" y1="260" y2="362"/>
+    <line x1="600" x2="600" y1="260" y2="362"/>
+  </g>
+  <text x="80" y="296" font-weight="600" fill="#1f1f1f">有回差：整段手势只按下、松开各一次</text>
+  <rect x="205" y="303" width="395" height="14" rx="7" fill="#2f74d0" fill-opacity="0.25" stroke="#2f74d0" stroke-width="1.25"/>
+  <text x="80" y="340" font-weight="600" fill="#1f1f1f">只用一条 18% 线：在线附近一晃就反复按下、松开</text>
+  <rect x="205" y="347" width="145" height="14" rx="7" fill="#d9822b" fill-opacity="0.25" stroke="#d9822b" stroke-width="1.25"/>
+  <rect x="405" y="347" width="55" height="14" rx="7" fill="#d9822b" fill-opacity="0.25" stroke="#d9822b" stroke-width="1.25"/>
+</svg>

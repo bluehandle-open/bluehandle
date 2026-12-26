@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- 深色主题下手柄页按键的描边加粗，深色背景上细线看不清 -->
+<resources>
+    <dimen name="bh_gp_key_stroke">2dp</dimen>
+    <dimen name="bh_gp_key_stroke_pressed">2dp</dimen>
+</resources>

@@ -194,6 +194,10 @@ public class SettingsActivity extends AppCompatActivity implements IMyPreference
 				new OnSwitch() {
 					@Override
 					public void onChanged(boolean on) {
+						if (on) {
+							// 重力感应和数字摇杆都会按左右键，只能开一个
+							AppPrefs.put(SettingsActivity.this, USE_JOYSTICK, false);
+						}
 						// 灵敏度只在开启重力感应时有意义，关闭时置灰
 						slider.setEnabled(on);
 						block.setAlpha(on ? 1f : 0.45f);
