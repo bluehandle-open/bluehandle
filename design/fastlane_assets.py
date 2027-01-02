@@ -26,7 +26,7 @@ META = ROOT / "fastlane" / "metadata" / "android"
 FONTS = Path("C:/Windows/Fonts")
 
 # listing order: the first two are what most store pages show without scrolling
-SHOTS = ["main", "gamepad", "tvremote", "ppt", "tvvoice", "gamepadscheme", "keyedit", "tvnumpad"]
+SHOTS = ["main", "gamepad", "gamepad-joystick", "tvremote", "ppt", "tvvoice", "gamepadscheme", "keyedit", "tvnumpad"]
 
 LOCALES = {
     "zh-CN": ("蓝色手柄", "把手机变成电脑的手柄、遥控器和键盘", "msyhbd.ttc", "msyh.ttc"),
