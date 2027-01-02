@@ -1,0 +1,2 @@
+2.1.1:
+• Faster key response over Wi-Fi: when tapping quickly, the delay before a key release reaches the PC drops from about 25 ms to about 4 ms

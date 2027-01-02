@@ -37,6 +37,9 @@ public class ServerWifi implements IServer {
 			}
 			Socket client = server.accept();
 			closeServer();// 只接受一个连接，同时释放端口
+			// 按键帧只有几个字节，必须立即发出。不关 Nagle 时，紧跟在按下后面的抬起帧
+			// 要等电脑确认上一帧才发，快速连点实测抬起延迟从 4ms 升到 25ms。
+			client.setTcpNoDelay(true);
 
 			WifiSocketThread clientThread = WifiSocketThread.getInstance();
 			clientThread.init(client);

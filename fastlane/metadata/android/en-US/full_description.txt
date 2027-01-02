@@ -3,8 +3,6 @@ Turn your phone into a gamepad, remote control and keyboard for your PC. The pho
 You also need the free, open-source PC app running on Windows 10 / 11:
 https://github.com/bluehandle-open/bluehandle-go/releases/latest
 
-Note: the app's interface is currently available in Simplified Chinese only.
-
 Four modes:
 
 • Gamepad: landscape, two hands — D-pad (switchable to a joystick), A / B / X / Y, Select and Start. Multi-touch and tilt control. Create a key-mapping profile for each game; each button can send a combination of up to 3 keys.
