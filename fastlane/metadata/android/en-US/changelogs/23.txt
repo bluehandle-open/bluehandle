@@ -1,0 +1,2 @@
+2.1.2:
+• Updated the gamepad screenshots in the store listing and added one of the joystick; no functional changes
